@@ -554,7 +554,7 @@ export default function CaseStudyPage() {
 
       {hero && !study.hideHero && (
         <figure className="v3-container v3-cs-hero">
-          <img src={hero} alt={study.images.find((i) => i.src === hero)?.alt ?? `${study.client} hero image`} />
+          <img src={hero} fetchPriority="high" decoding="async" alt={study.images.find((i) => i.src === hero)?.alt ?? `${study.client} hero image`} />
           {heroCaption && <figcaption>{heroCaption}</figcaption>}
         </figure>
       )}

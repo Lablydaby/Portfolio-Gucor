@@ -1,8 +1,8 @@
 import React, { CSSProperties, ReactElement } from 'react';
 import ProfileCard from './ProfileCard';
 import SpotlightCard from './SpotlightCard';
-import profileImage from '../imgs/profile.png';
-import Lably1 from '../imgs/Lably1.jpg';
+import profileImage from '../imgs/profile.webp';
+import Lably1 from '../imgs/Lably1.webp';
 import './Profile.css';
 
 // Simple SVG blob shapes

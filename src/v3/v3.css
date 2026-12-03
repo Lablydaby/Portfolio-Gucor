@@ -827,3 +827,30 @@ html, body { overflow-x: clip !important; }
 
 /* Live sites: every card is a full-width feature; alternate sides on wide screens */
 @media (min-width: 900px) { .v3-sites .v3-site.featured:nth-child(even) { flex-direction: row-reverse; } }
+
+/* About CV row without the career timeline: education, skills, toolkit side by side */
+.lg-cv-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; gap: 40px clamp(32px, 5vw, 80px); }
+.lg-cv-side > .lg-cv-block { flex: 1 1 280px; min-width: 0; }
+
+/* Hero always fits the first screen on desktop: spacing and type also scale with viewport height,
+   and the hero fills the screen minus the sticky header (73px) and the marquee strip (88px). */
+@media (min-width: 900px) {
+  .lg-hero {
+    min-height: calc(100svh - 73px - 88px);
+    align-content: center;
+    padding-top: clamp(20px, 4vh, 64px);
+    padding-bottom: clamp(20px, 4vh, 64px);
+  }
+  .lg-hero-main { gap: clamp(12px, 2.6vh, 28px); }
+  .lg-hero-hi { font-size: min(clamp(24px, 2.4vw, 34px), 4.4vh); }
+  .lg-hero h1 { font-size: min(var(--text-hero), 12.5vh); }
+  .lg-hero-lede { font-size: min(clamp(17px, 1.4vw, 20px), max(15px, 2.6vh)); }
+  .lg-hero-art { height: min(clamp(300px, 36vw, 520px), 62vh); }
+}
+@media (max-width: 899px) {
+  .lg-hero { padding-top: 32px; }
+}
+@media (min-width: 900px) {
+  .lg-hero-main { flex-basis: 520px; }
+  .lg-hero-art { flex-basis: 320px; }
+}

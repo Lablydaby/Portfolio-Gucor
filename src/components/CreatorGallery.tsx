@@ -1,7 +1,7 @@
 import React, { CSSProperties, FC, ReactElement } from 'react';
-import Lably1 from '../imgs/Lably1.jpg';
-import Lably2 from '../imgs/Lably2.jpg';
-import Lably3 from '../imgs/Lably3.jpg';
+import Lably1 from '../imgs/Lably1.webp';
+import Lably2 from '../imgs/Lably2.webp';
+import Lably3 from '../imgs/Lably3.webp';
 
 // Simple SVG blob shapes
 const blobs: ReactElement[] = [

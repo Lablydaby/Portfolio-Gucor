@@ -1,7 +1,7 @@
-import ninaSite from '../imgs/site-nina-elman.jpg';
-import ymcSite from '../imgs/site-ymc.jpg';
-import ninaMobile from '../imgs/site-nina-elman-mobile.jpg';
-import ymcMobile from '../imgs/site-ymc-mobile.jpg';
+import ninaSite from '../imgs/site-nina-elman.webp';
+import ymcSite from '../imgs/site-ymc.webp';
+import ninaMobile from '../imgs/site-nina-elman-mobile.webp';
+import ymcMobile from '../imgs/site-ymc-mobile.webp';
 
 export type Site = {
   name: string;

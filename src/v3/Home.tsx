@@ -1,12 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SiReact, SiTypescript, SiTailwindcss, SiFigma, SiGithub, SiHtml5, SiCss3, SiCanva } from 'react-icons/si';
-import type { IconType } from 'react-icons';
 import { caseStudiesData } from '../data/caseStudies';
 import type { CaseStudyItem } from '../data/caseStudies';
 import { projects } from '../data/projects';
 import type { Project } from '../data/projects';
-import portraitImage from '../imgs/Lably1.jpg';
+import portraitImage from '../imgs/Lably1.webp';
 import ProjectModal from './ProjectModal';
 import { SiteCard } from './SiteShowcase';
 import { sites } from '../data/sites';
@@ -85,7 +83,7 @@ function Featured({ study }: { study: CaseStudyItem }) {
   return (
     <article className="lg-feature">
       <Link to={`/case-study/${study.slug}`} className="lg-feature-media" tabIndex={-1} aria-hidden="true">
-        <img src={cover(study)} alt="" />
+        <img src={cover(study)} alt="" loading="lazy" decoding="async" />
       </Link>
       <div className="lg-feature-body">
         <p className="v3-eyebrow">Project 01 · {study.discipline} · Design &amp; development</p>
@@ -298,34 +296,7 @@ function Process() {
 }
 
 /* ---------------- About ---------------- */
-const iconNode = (Icon: IconType) => React.createElement(Icon as React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>, { size: 16, 'aria-hidden': true });
-const TOOLKIT: { name: string; icon?: IconType }[] = [
-  { name: 'Figma', icon: SiFigma },
-  { name: 'React', icon: SiReact },
-  { name: 'TypeScript', icon: SiTypescript },
-  { name: 'Tailwind CSS', icon: SiTailwindcss },
-  { name: 'HTML5', icon: SiHtml5 },
-  { name: 'CSS3', icon: SiCss3 },
-  { name: 'GitHub', icon: SiGithub },
-  { name: 'Canva', icon: SiCanva },
-  { name: 'Replo' },
-  { name: 'Shopify' },
-  { name: 'Unity' },
-  { name: 'Illustrator' },
-  { name: 'Photoshop' },
-];
 
-const CAREER = [
-  { years: '2026', role: 'UI/UX Developer', org: 'HIKE Footwear', text: 'Designed and developed high-converting landing pages, product pages, listicles, emails and advertorials, and supported CRO through UX improvements and design iterations.' },
-  { years: '2025 – 2026', role: 'UI/UX Developer', org: 'Legadel', text: 'End-to-end web design, from layouts and design systems built from scratch to polished front-end development.' },
-  { years: '2024 – 2025', role: 'UI/UX Developer', org: 'HQZEN', text: 'Templated and designed web pages, and fixed front-end bugs.' },
-  { years: '2023 – 2024', role: 'Graphic Template Designer', org: 'CapCut', text: 'Designed graphic templates.' },
-  { years: '2023 – 2024', role: 'Graphic Designer', org: 'GCMART', text: 'Managed and produced publications for daily posting.' },
-  { years: '2022 – 2023', role: 'Social Media Manager & Graphic Designer', org: 'Cebu Home Improvements', text: 'Managed social media and designed the graphics for it.' },
-  { years: '2021 – 2022', role: 'Web Designer & Front-end Developer Intern', org: 'MYT Softdev Solutions', text: 'Designed and developed web pages.' },
-];
-
-const CORE_SKILLS = ['UI/UX strategy & design', 'Front-end web development', 'Responsive web interfaces', 'Graphic & visual design', 'Creative Suite'];
 
 function About() {
   return (
@@ -357,54 +328,6 @@ function About() {
           </div>
         </div>
 
-        <div className="lg-cv">
-          <div className="lg-cv-block lg-cv-career">
-            <h3 className="v3-label">Career</h3>
-            <ol className="lg-timeline">
-              {CAREER.map((c) => (
-                <li key={c.org}>
-                  <span className="lg-tl-years">{c.years}</span>
-                  <div className="lg-tl-body">
-                    <p className="lg-tl-role">{c.role} <span>· {c.org}</span></p>
-                    <p className="lg-tl-text">{c.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="lg-cv-side">
-            <div className="lg-cv-block">
-              <h3 className="v3-label">Education</h3>
-              <div className="lg-edu">
-                <p className="lg-tl-years">2021 – 2025</p>
-                <p className="lg-tl-role">BS Computer Science <span>· University of the Philippines Cebu</span></p>
-                <ul className="lg-edu-notes">
-                  <li>Graduated cum laude</li>
-                  <li>Marketing Director, UP Computer Science Guild</li>
-                </ul>
-              </div>
-              <div className="lg-edu">
-                <p className="lg-tl-years">2019 – 2021</p>
-                <p className="lg-tl-role">STEM, majored in ICT <span>· Science and Technology Education Center</span></p>
-                <ul className="lg-edu-notes">
-                  <li>Contributor to KAMPILAN, an offline learning app</li>
-                </ul>
-              </div>
-            </div>
-            <div className="lg-cv-block">
-              <h3 className="v3-label">Core skills</h3>
-              <ul className="lg-does">
-                {CORE_SKILLS.map((k) => <li key={k}>{k}</li>)}
-              </ul>
-            </div>
-            <div className="lg-cv-block">
-              <h3 className="v3-label">Toolkit</h3>
-              <div className="v3-chips">
-                {TOOLKIT.map((t) => <span key={t.name} className="v3-tool">{t.icon && iconNode(t.icon)}{t.name}</span>)}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

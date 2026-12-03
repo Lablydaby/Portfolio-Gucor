@@ -4,8 +4,8 @@ import type { IconType } from 'react-icons';
 import ProfileCard from './ProfileCard';
 import LogoLoop from './LogoLoop';
 import type { LogoItem } from './LogoLoop';
-import profileImage from '../imgs/profile.png';
-import Lably1 from '../imgs/Lably1.jpg';
+import profileImage from '../imgs/profile.webp';
+import Lably1 from '../imgs/Lably1.webp';
 import './About.css';
 
 /** Renders a react-icons IconType as a ReactElement for use with createElement (avoids IconType/ReactNode strict typing). */
